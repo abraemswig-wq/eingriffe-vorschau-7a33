@@ -7,14 +7,14 @@ input,button{font:inherit;min-height:50px;border-radius:99px;border:0;padding:0 
 :focus-visible{outline:3px solid #5427a3;outline-offset:2px}#m{min-height:26px}</style></head><body>
 <form id="f"><h1>Vorschau</h1><label for="p">Bitte das Passwort eingeben.</label><input id="p" type="password" autocomplete="current-password" autofocus required><button>Öffnen</button><p id="m" role="status"></p></form>
 <script>{
-const SALZ='hDkL5iopYkbqPRQAcEiwqw==',M=document.getElementById('m'),ab=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
-const daten=fetch('d6fbe263a881.dat').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});daten.catch(()=>{});
+const SALZ='00aZHuDE/620s0Ci7+Qo1w==',M=document.getElementById('m'),ab=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const daten=fetch('6f033d3a9162.dat').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()});daten.catch(()=>{});
 const ableiten=async p=>crypto.subtle.deriveKey({name:'PBKDF2',salt:ab(SALZ),iterations:250000,hash:'SHA-256'},await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},true,['decrypt']);
 const oeffne=async k=>{const d=new Uint8Array(await daten),j=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)},k,d.slice(12))));
  const u={};for(const n in j.bilder)u[n]=URL.createObjectURL(new Blob([ab(j.bilder[n])],{type:'image/jpeg'}));
  document.open();document.write(j.html.replace('"@@BILDER@@"',()=>JSON.stringify(u)).replace('img/figur.jpg',()=>u.figur));document.close()};
 document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();M.textContent='Einen Moment …';let k;
  try{await daten}catch{M.textContent='Die Seite konnte nicht geladen werden. Bitte neu laden.';return}
- try{k=await ableiten(document.getElementById('p').value.trim());try{sessionStorage.setItem('k-d6fbe263a881.dat',btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.exportKey('raw',k)))))}catch{}await oeffne(k)}catch{try{sessionStorage.removeItem('k-d6fbe263a881.dat')}catch{}M.textContent='Das Passwort stimmt nicht.'}});
-(async()=>{try{const s=sessionStorage.getItem('k-d6fbe263a881.dat');if(s)await oeffne(await crypto.subtle.importKey('raw',ab(s),'AES-GCM',true,['decrypt']))}catch{}})();
+ try{k=await ableiten(document.getElementById('p').value.trim());try{sessionStorage.setItem('k-6f033d3a9162.dat',btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.exportKey('raw',k)))))}catch{}await oeffne(k)}catch{try{sessionStorage.removeItem('k-6f033d3a9162.dat')}catch{}M.textContent='Das Passwort stimmt nicht.'}});
+(async()=>{try{const s=sessionStorage.getItem('k-6f033d3a9162.dat');if(s)await oeffne(await crypto.subtle.importKey('raw',ab(s),'AES-GCM',true,['decrypt']))}catch{}})();
 }</script></body></html>
